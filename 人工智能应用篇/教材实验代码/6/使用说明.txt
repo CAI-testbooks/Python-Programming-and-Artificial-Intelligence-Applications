@@ -1,0 +1,52 @@
+﻿第6章　代码使用说明
+
+一、安装依赖
+在 PythonProject 文件夹打开终端，执行：
+    python -m pip install -r requirements.txt
+安装命令应在终端执行，不要写入 Python 代码文件。
+本章核心库是 Open3D（点云读写、滤波、配准、聚类、可视化），6.4.4 的 PointNet 需要 PyTorch。
+
+二、运行示例
+按章节目录找到需要学习的 .py 文件，在编辑器中运行，或在终端执行：
+    python "示例文件的路径.py"
+每个文件开头都会自动切换到自身所在目录，素材路径不需要修改。
+点云可视化会打开独立窗口，操作方式：左键拖动旋转、Ctrl+左键拖动平移、滚轮缩放、
+R 复位视角、Q 或 Esc 退出、H 查看全部快捷键。
+
+三、素材说明
+教材的点云全部来自 Open3D 在线示例数据集（PLYPointCloud、ArmadilloMesh、ColoredICP 的
+frag_115/frag_116），首次运行需要联网下载，且文件较大。为了让课堂离线可用，
+本章素材改为自绘点云，放在 PythonProject/data 下，可直接替换成自己的扫描数据：
+
+    data/pointclouds/room.ply          室内场景（地板、墙、桌子、沙发、吊灯），64k 点
+                                       用于 6.1.4 八叉树、6.2 可视化、6.2.3 渲染与轨迹
+    data/pointclouds/filter_scene.ply  球面 + 地面 + 离群点，40k 点
+                                       用于 6.3.2 体素下采样、统计滤波、半径滤波
+    data/pointclouds/fragment_115.ply  曲面碎片（源点云），28.9k 点，用于 6.3.4 配准
+    data/pointclouds/fragment_116.ply  同一曲面旋转平移后的碎片（目标点云），24.6k 点
+    data/pointclouds/table_scene.ply   地面 + 球 + 立方体 + 噪声，27.5k 点
+                                       用于 6.4.2 DBSCAN 聚类、RANSAC 平面分割
+    data/render_option.json            可视化渲染配置（背景色、点大小、坐标轴等）
+    data/camera_trajectory.json        24 帧环绕相机轨迹，用于 6.2.3 的第 4 个示例
+
+替换成自己的点云时，保持文件名不变即可；注意点云单位会影响参数：
+教材的 eps=0.02、voxel_size=0.05、radius=0.05 都是“米”量级，若数据单位是毫米，
+这些参数要相应放大 1000 倍。
+
+四、各示例的运行条件
+1. 只需要 Open3D：6.1.4、6.2.2、6.2.3 的 4 个示例、6.3.2 的 3 个示例、6.3.4 的 3 个示例、
+   6.4.2 的 2 个示例。
+2. 需要 PyTorch：6.4.4 的 2 个示例（PointNet 定义与训练测试）。
+3. 6.2.3 的第 4 个示例会在 data/capture 下生成 image 与 depth 两个目录，
+   每个目录各有 24 张 PNG，可用来做点云动画或深度图分析。
+4. 6.4.4 的训练示例使用随机点云，只用于跑通“训练—测试”流程；要得到有意义的精度，
+   需自行下载 ModelNet40 等数据集并替换数据加载部分。
+
+五、学习提示
+1. 示例已修正教材中影响运行的错误，具体位置见 问题.txt；文件头的“修正：”注释标出了改动点。
+2. 6.3.2 的统计滤波与半径滤波示例里，教材调用了 display_inlier_outlier() 却没有给出定义，
+   配套文件补上了该辅助函数：蓝点为保留点、红点为被剔除的离群点。
+3. 6.3.4 的配准示例会先显示“配准前”的错位效果，再显示配准结果，注意观察绿色棋盘纹理是否对齐。
+4. 运行时间：DBSCAN（27.5k 点）约几秒，彩色 ICP（三个尺度）约十几秒，其余示例基本在 1 秒内。
+5. 没有图形界面（如远程服务器）时，可视化函数会报错。此时可把 draw_geometries 换成
+   o3d.io.write_point_cloud 保存结果，或使用 Open3D 的无窗口渲染（rendering.OffscreenRenderer）。

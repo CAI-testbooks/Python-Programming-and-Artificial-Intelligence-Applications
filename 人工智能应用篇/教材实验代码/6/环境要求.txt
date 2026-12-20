@@ -1,0 +1,35 @@
+﻿第6章　环境要求
+
+一、操作系统
+Windows 10/11（64 位）、Ubuntu 20.04 及以上、macOS 12 及以上。
+点云可视化需要图形界面与可用的 OpenGL 驱动（虚拟机、远程桌面下可能无法打开窗口）。
+
+二、Python 版本
+推荐 Python 3.10 或 3.11，支持 3.9 ～ 3.12。
+Open3D 对 Python 3.13 的支持滞后，请勿使用 3.13。
+
+三、必需依赖（见 requirements.txt）
+    numpy>=1.24
+    open3d>=0.17
+    matplotlib>=3.7
+本章代码在 numpy 2.4、open3d 0.20、matplotlib 3.11 上验证通过。
+Open3D 0.10 起把配准接口从 o3d.registration 移到了 o3d.pipelines.registration，
+教材代码使用的是旧路径，配套示例已改为新路径。
+
+四、选修依赖
+1. PyTorch（6.4.4 PointNet）：python -m pip install torch
+   CPU 版即可，训练示例只跑 3 轮，CPU 上十几秒完成。
+2. 教材原文依赖在线数据集：o3d.data.PLYPointCloud()、o3d.data.ArmadilloMesh()、
+   ColoredICP 的 frag_115.ply / frag_116.ply 都会联网下载（合计几十 MB）。
+   本章素材已改为本地自绘点云，不需要联网；若要复现教材原图，需要能访问 GitHub/Open3D 数据源。
+3. 真实数据集（可选）：ModelNet40、Semantic3D 等，用于 6.4.4 的分类训练。
+
+五、硬件
+建议 8 GB 内存以上：room.ply 约 6.4 万点，DBSCAN 与 ICP 在普通笔记本 CPU 上均可完成。
+可视化对显卡有基本要求（支持 OpenGL 3.3 及以上）；集成显卡即可。
+磁盘占用约 6 MB（4 个 PLY 素材）+ 运行 6.2.3 第 4 个示例产生的 PNG。
+
+六、字体与编码
+matplotlib 显示中文需安装中文字体（Windows 自带 SimHei）；若图中中文为方框，
+请修改 plt.rcParams['font.sans-serif']。
+源文件使用 UTF-8 编码。可视化窗口标题与打印信息为英文，避免控制台编码问题。

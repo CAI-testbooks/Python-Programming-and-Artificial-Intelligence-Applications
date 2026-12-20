@@ -1,0 +1,11 @@
+# 第6章　依赖清单（版本下限均为实测可用版本）
+# 安装方法（在 PythonProject 目录执行）：
+#     python -m pip install -r requirements.txt
+
+# ---------- 通用依赖（6.1、6.2、6.3、6.4.2） ----------
+numpy>=1.26,<2
+open3d>=0.17
+matplotlib>=3.7
+
+# ---------- 6.4.4 PointNet 模型定义、训练与测试 ----------
+torch>=2.0

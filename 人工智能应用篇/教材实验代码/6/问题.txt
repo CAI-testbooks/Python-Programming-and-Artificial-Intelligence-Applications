@@ -1,0 +1,129 @@
+﻿第6章　问题
+
+说明：p为书内页码，pdf为PDF页码。仅列明确的代码错误、影响运行的关键遗漏，以及会误导读者的写法。
+已在配套 .py 文件中修正，文件头的“修正：”注释标出了改动位置。
+标注“实测”的条目是在本机（Python 3.11 + Open3D 0.20）复现过的结果。
+
+一、贯穿全章的问题
+
+1. 教材示例全部依赖在线数据集，离线无法运行。
+o3d.data.PLYPointCloud()、o3d.data.ArmadilloMesh()、ColoredICP 的 frag_115/frag_116
+都会在首次运行时从网络下载；机房无外网或下载失败时，示例直接报错。
+处理：配套素材改为本地自绘点云（data/pointclouds），离线可用，可自行替换为真实数据。
+
+2. 教材的视角参数与数据不匹配。
+6.2.2 的 zoom=0.3412、front/lookat/up 是针对 Redwood 客厅点云标定的，
+换成自己的点云后画面可能一片空白或只看到局部。教材未说明这些参数需要重调。
+处理：配套示例改为默认视角，并把教材参数以注释保留，便于对照。
+
+3. 中文字体与编码。
+matplotlib 相关示例（DBSCAN 着色、轨迹截图）未设置中文字体；控制台打印的中文在
+GBK 终端下可能乱码。配套示例在需要处设置了字体，打印信息尽量用英文。
+
+二、6.1 点云数据简介
+
+4. p214/pdf226　八叉树示例前缺少变量定义。
+教材代码从 print('input') 开始就用 o3d、np、N，但没有 import open3d as o3d、
+import numpy as np，也没有说明 armadillo/mesh 来自哪里，
+单独运行报 NameError: name 'o3d' is not defined。
+修改：补齐导入，并改用配套点云 room.ply。
+
+三、6.2 点云数据可视化
+
+5. p220/pdf232　教材给出的渲染配置 JSON 大部分不是 Open3D 的字段。
+教材 JSON 含 show_grid、transparency、depth_test_enable、material 等键，
+而 Open3D 的 RenderOption 只有 background_color、point_size、line_width、
+show_coordinate_frame、light_on 等（0.20 实测没有 show_grid 属性），
+load_from_json 无法生效或直接报错。
+修改：配套 data/render_option.json 用 Open3D 自身 save_to_json() 导出，字段合法。
+
+6. p221/pdf233　test_data_path 未定义。
+custom_draw_geometry_with_camera_trajectory 内部直接使用 test_data_path，
+函数外没有赋值，运行报 NameError: name 'test_data_path' is not defined。
+修改：改为本文件的输出目录 ../../data/capture。
+
+7. p221/pdf233　捕获图像的示例没有调用方式。
+函数定义了三个参数（pcd、render_option_path、camera_trajectory_path），
+教材既没有给出调用示例，也没有说明轨迹文件怎么生成。
+处理：配套示例补上 if __name__ == '__main__' 的调用，并提供 camera_trajectory.json。
+
+8. p221/pdf233　深度图保存方式的说明不足。
+教材用 plt.imsave(..., np.asarray(depth), dpi=1) 保存浮点深度图，
+若不加 dpi=1，matplotlib 会按默认 100 dpi 缩放，深度值精度丢失；
+教材注释掉的 capture_depth_image 才是官方推荐写法。
+处理：保留教材写法并补充说明。
+
+四、6.3 点云滤波与配准
+
+9. p226/pdf238、p227/pdf239　display_inlier_outlier() 没有定义。
+统计滤波和半径滤波都调用了这个函数，但全章未给出实现，运行报
+NameError: name 'display_inlier_outlier' is not defined。
+修改：配套示例补上该函数（蓝点为保留点、红点为剔除点）。
+
+10. p226/pdf238　变量名前后不一致。
+体素下采样一节把结果命名为 downpcd，统计滤波一节却使用 voxel_down_pcd，
+中间没有赋值语句，单独运行报 NameError: name 'voxel_down_pcd' is not defined。
+修改：统一变量名，并在每个文件内重新读取点云。
+
+11. p227/pdf239　半径滤波的参数与体素下采样冲突。
+教材写 voxel_down_pcd.remove_radius_outlier(nb_points=16, radius=0.05)，
+但 0.05 体素化之后，每个点的 0.05 邻域内最多只有 6～7 个点，
+nb_points=16 会把所有点全部滤掉（实测：666 个点保留 0 个，图 6.9 的效果无法复现）。
+修改：改为在原始点云上做半径滤波（实测保留 40358/40598）；
+若要在降采样点云上做，请把 nb_points 调到 6 左右。
+
+12. p229/pdf241　配准接口路径已过时。
+教材写 o3d.registration.registration_icp，Open3D 0.10 起该模块改名为
+o3d.pipelines.registration，照抄报 AttributeError: module 'open3d' has no attribute 'registration'。
+修改：统一改用 o3d.pipelines.registration。
+
+13. p229/pdf241　点到平面 ICP 缺少法线。
+PointToPlane 估计器要求目标点云带法线，教材没有调用 estimate_normals，
+实测报 RuntimeError: PointToPlaneICP requires target pointcloud to have normals。
+修改：在配准前对源、目标点云分别 estimate_normals。
+
+14. p229/pdf242　registration_colored_icp 的参数位置错误。
+该函数第 5 个位置参数是 estimation_method，教材把 ICPConvergenceCriteria 放在这里，
+实测报 TypeError: registration_colored_icp(): incompatible function arguments。
+修改：改用关键字 criteria=reg.ICPConvergenceCriteria(...)。
+
+15. p228/pdf240　绘图函数与主流程混在一起。
+draw_registration_result_original_color 的函数体后半段直接执行读取点云、绘制初始位姿，
+函数一被定义完就运行，无法复用；另外 zoom=0.5、front/lookat/up 也是针对
+教材数据标定的视角参数。
+修改：拆成“函数定义 + 主流程”，视角参数保留但注明需按数据调整。
+
+16. p229/pdf241　循环变量名 iter 覆盖内置函数。
+for scale in range(3) 里的 iter = max_iter[scale] 会把 Python 内置的 iter() 覆盖掉，
+虽不影响本例，但属于不良习惯，后续代码若用到 iter() 会报 TypeError。
+修改：改为 max_iteration。
+
+五、6.4 点云分割与分类
+
+17. p233/pdf245　RANSAC 示例缺 import，且新旧接口混用。
+代码用 o3c.Tensor(...) 给点云赋颜色，却没有 import open3d.core as o3c，报 NameError；
+同时 pcd.select_by_index 返回的是旧版 PointCloud，用张量接口赋颜色后再 .to_legacy()，
+在新版 Open3D 中类型不匹配。
+修改：统一使用 o3d.utility.Vector3dVector 赋值颜色，分割结果与教材一致。
+
+18. p231/pdf243　DBSCAN 的 eps 依赖点云密度。
+教材用 eps=0.02、min_points=10，这组参数只适用于点数多、间距小的扫描数据；
+把示例换成稀疏点云后会把所有点判为噪声（label 全为 -1）。
+处理：配套素材按 5～9 mm 间距采样，保证教材参数可用；换自己的数据时需按密度调 eps。
+
+19. p236/pdf248　PointNet 的 BatchNorm 在小批量下会报错。
+网络里用了 nn.BatchNorm1d，当某个批次只剩 1 个样本时，
+实测报 ValueError: Expected more than 1 value per channel when training。
+处理：训练时保证 batch_size > 1，或把最后不足一批的样本丢弃（drop_last=True）。
+
+20. p237/pdf249　训练代码缺少数据来源，测试精度算法也不对。
+教材直接使用未定义的 dataloader，没有给出数据集与加载器的构建代码；
+测试阶段把 accuracy 写在 for 循环里，只用最后一个批次计算，不是整个测试集的精度。
+修改：配套示例用随机点云构造演示用的 DataLoader，并把 correct/total 累加后统一计算精度；
+换成真实数据集时只需替换数据加载部分。
+
+21. p237/pdf249　中文文件名无法被 import。
+若按“一个类一个文件”的方式拆分，写成 from PointNet模型 import PointNet，
+实测报 ModuleNotFoundError: No module named 'PointNet模型'（Python 的模块名不支持中文文件名）。
+处理：配套的训练示例把模型类重复定义了一份，保证单文件可运行；
+若要拆分，请把文件名改为英文（如 pointnet.py）。
