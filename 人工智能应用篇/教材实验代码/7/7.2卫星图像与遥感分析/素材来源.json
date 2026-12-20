@@ -1,0 +1,115 @@
+{
+  "product": "LC08_L2SP_124040_20211203_02_T1",
+  "datetime": "2021-12-03T03:03:14.915007Z",
+  "cloud_cover": 11.38,
+  "method": "Official Planetary Computer GeoTIFF overview, full-scene resampled to max1024, data+validity mask; not original full-resolution pixels.",
+  "records": [
+    {
+      "band": 2,
+      "asset": "blue",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B2.TIF",
+      "bytes": 4124020,
+      "sha256": "77bfc8c1c1b8e703757b5eced89bb01a373a31c80ba9629db6cffa37ab197aba"
+    },
+    {
+      "band": 4,
+      "asset": "red",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B4.TIF",
+      "bytes": 4124020,
+      "sha256": "26433f51690ff02d8bdb7662e8b28d7e5b014b967632824668e95da28e6225b8"
+    },
+    {
+      "band": 5,
+      "asset": "nir08",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B5.TIF",
+      "bytes": 4124020,
+      "sha256": "13828661a6e134d686e1e4716f595a9df0258b300de407418655b1127b90f1aa"
+    },
+    {
+      "band": 6,
+      "asset": "swir16",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B6.TIF",
+      "bytes": 4124020,
+      "sha256": "a95ed9da2421f6e0011add12541258c8986ecb8a6b5ed9e46cf499695f9125fb"
+    },
+    {
+      "band": 7,
+      "asset": "swir22",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B7.TIF",
+      "bytes": 4124020,
+      "sha256": "a69e90a4d3a1a11113ceb26fd8db1ce9870158ceaeeebe018a389fdb143daeaf"
+    },
+    {
+      "band": 3,
+      "asset": "green",
+      "file": "LC08_L2SP_124040_20211203_02_T1_B3.TIF",
+      "bytes": 4124020,
+      "sha256": "4752163c0680d5e925232a4422eb874df185fc0c3618970274e8ca42c3f779c4"
+    }
+  ],
+  "raster_bands": {
+    "red": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "green": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "blue": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "nir08": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "swir16": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "swir22": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ],
+    "coastal": [
+      {
+        "scale": 2.75e-05,
+        "nodata": 0,
+        "offset": -0.2,
+        "data_type": "uint16",
+        "spatial_resolution": 30
+      }
+    ]
+  }
+}
