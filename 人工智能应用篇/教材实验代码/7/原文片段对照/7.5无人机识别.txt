@@ -1,0 +1,235 @@
+# -*- coding: utf-8 -*-
+# 教材书内页码：271,272,273,274,275,276,277,278
+# 整理：教材省略源码和特征列，缺训练数据
+import pandas as pd
+import math
+import numpy as np
+# 主函数
+def process_and_save_to_csv(input_file_path, middle_path,output_file_path):
+    …
+    # 读取CSV文件
+    df = pd.read_excel(input_file_path)
+    # 给航迹分组
+    index = 0
+    tmp = []
+    for i, row in df.iterrows():
+        if is_number_or_non_empty_string(row['航迹序号']):
+            index += 1
+        tmp.append(index)
+    df['tmp'] = tmp
+
+    # 处理每个分组
+    def process_group(group):
+        # 按"记录时间(s)"列排序
+        group = group.sort_values(by='测量时间(s)')
+        # 修改标签列，使每组第一行有值，其余行为空
+        if not group.empty:
+            first_label = -1
+            for i, row in group.iterrows():
+                if is_number_or_non_empty_string(row['航迹序号']):
+                    first_label = row['航迹序号']
+                    break
+            group['航迹序号'] = ''  # 将所有标签设为空
+            group.at[group.index[0], '航迹序号'] = first_label
+        return group
+
+    # 应用分组处理函数，保存中间结果
+    grouped = df.groupby('tmp')
+    processed_groups = [process_group(group) for _, group in grouped]
+    result_df = pd.concat(processed_groups).reset_index(drop=True)
+    result_df.to_csv(middle_path, index=False)
+    …
+    # 保存结果到CSV文件
+    final_result_df.to_csv(output_file_path, index=False)
+    print("截至middle2结束")
+…
+
+
+import pandas as pd
+import numpy as np
+…
+def merge_csvs(file1, file2, output_file):
+    # 读取CSV文件
+    df1 = pd.read_csv(file1)
+    df2 = pd.read_csv(file2)
+
+    # 确保'航迹ID'列存在
+    if '航迹ID' not in df1.columns or '航迹ID' not in df2.columns:
+        raise ValueError("Both files must contain the '航迹ID' column.")
+
+    # 获取所有列名并检查一致性
+    all_columns = set(df1.columns).union(set(df2.columns))
+    for column in all_columns:
+        if column != '航迹ID':
+            if column in df1 and column in df2:
+                # 获取两个数据框中相同的'航迹ID'
+                common_ids = set(df1['航迹ID']).intersection(set(df2['航迹ID']))
+                for id_ in common_ids:
+                    value1 = df1.loc[df1['航迹ID'] == id_, column].values[0]
+                    value2 = df2.loc[df2['航迹ID'] == id_, column].values[0]
+                    if value1 != value2:
+                        raise ValueError(f"Column '{column}' has different values for航迹ID '{id_}' in the two files.")
+
+    # 合并数据框
+    merged_df = pd.merge(df1, df2, on='航迹ID', how='outer', suffixes=('', '_df2'))
+    # 删除重复的列
+    for column in all_columns:
+        if column != '航迹ID' and column in df1 and column in df2:
+            merged_df.drop(columns=[f"{column}_df2"], inplace=True)
+    # 将结果保存到新的CSV文件
+    merged_df.to_csv(output_file, index=False)
+    print(f"Merged CSV saved to {output_file}")
+
+
+import os
+import dataprocess
+import os
+import dataprocess3
+import pandas as pd
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def process1(input_file):
+    # # 计算中间表1
+    input_file_path = input_file
+    middle_path = 'middle2.csv'
+    output_file_path = 'middle2_剔除异常值.csv'
+    dataprocess.process_and_save_to_csv(input_file_path, middle_path, output_file_path)
+
+    # 计算中间表2
+    output_file = 'middle5_剔除异常值.csv'
+    dataprocess.process_speed_and_write(middle_path, output_file)
+
+    input_file1 = 'middle5_剔除异常值.csv'
+    output_file1 = 'feature.csv'
+    dataprocess3.feature1Ca(input_file1, output_file1)
+
+    input_file2 = 'middle2_剔除异常值.csv'
+    output_file2 = 'feature2.csv'
+    dataprocess3.feature2Ca(input_file2, output_file2)
+
+    input_file3 = 'middle2_剔除异常值.csv'
+    output_file3 = 'feature3.csv'
+    dataprocess3.feature3Ca(input_file3, output_file3)
+
+    # 合并特征表
+    output_file4 = 'feature3_4.csv'
+    final = 'merged2_4.csv'
+    try:
+        dataprocess3.merge_csvs(output_file1, output_file2, output_file4)
+    except ValueError as e:
+        print(f"Error: {e}")
+
+    try:
+        dataprocess3.merge_csvs(output_file3, output_file4, final)
+    except ValueError as e:
+        print(f"Error: {e}")
+
+    ## 剔除含有任何空白值的行
+    df = pd.read_csv(final)
+    df_cleaned = df.dropna()
+    # 将清洗后的数据保存到新的CSV文件
+    output_file_path = 'merged_cleaned.csv'
+    df_cleaned.to_csv(output_file_path, index=False)
+    print(f"已从{final}中移除含有空白值的行，并保存为{output_file_path}")
+
+input_file = "begin.xlsx"
+process1(input_file)
+
+
+import …
+…
+# 从训练数据中选择特征和标签
+features_train = train_data[[
+…]]
+labels_train = train_data['label']
+# 从测试数据中选择特征和标签
+features_test = test_data[[
+…]]
+labels_test = test_data['label']
+
+# 定义目标函数
+def rf_cv(n_estimators, max_depth, min_samples_split, min_samples_leaf):
+    estimator = RandomForestClassifier(
+        n_estimators=int(n_estimators),
+        max_depth=int(max_depth),
+        min_samples_split=int(min_samples_split),
+        min_samples_leaf=int(min_samples_leaf),
+        random_state=42,
+        n_jobs=-1
+    )
+    cval = cross_val_score(estimator, features_train, labels_train, cv=5, scoring='accuracy').mean()
+    return cval
+
+# 贝叶斯优化
+rf_bo = BayesianOptimization(
+    rf_cv,
+    {
+        'n_estimators': (10, 500),
+        'max_depth': (1, 200),
+        'min_samples_split': (2, 20),
+        'min_samples_leaf': (1, 20),
+    }
+)
+# 前50轮探索初始参数空间，接下来950轮进行优化
+rf_bo.maximize(init_points=50, n_iter=950)
+
+# 获取最佳参数
+best_params = rf_bo.max['params']
+best_params['n_estimators'] = int(best_params['n_estimators'])
+best_params['max_depth'] = int(best_params['max_depth'])
+best_params['min_samples_split'] = int(best_params['min_samples_split'])
+best_params['min_samples_leaf'] = int(best_params['min_samples_leaf'])
+# 创建优化后的随机森林分类器
+rf_classifier_optimized = RandomForestClassifier(
+    n_estimators=best_params['n_estimators'],
+    max_depth=best_params['max_depth'],
+    min_samples_split=best_params['min_samples_split'],
+    min_samples_leaf=best_params['min_samples_leaf'],
+    random_state=42,
+    n_jobs=-1
+)
+
+# 训练模型
+rf_classifier_optimized.fit(features_train, labels_train)
+# 保存模型
+joblib.dump(rf_classifier_optimized, 'random_forest_model_optimized.pkl')
+# 预测概率
+y_prob = rf_classifier_optimized.predict_proba(features_test)
+…
+
+
+import pandas as pd
+from sklearn.metrics import accuracy_score, classification_report
+import joblib
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# 设置Matplotlib使用支持中文的字体
+plt.rcParams['font.sans-serif'] = ['SimHei']  # 使用黑体
+plt.rcParams['axes.unicode_minus'] = False    # 正常显示负号
+
+# 读取已保存的模型
+rf_classifier = joblib.load('random_forest_model_optimized.pkl')
+
+# 读取预测数据
+predict_data = pd.read_csv('merged_cleaned.csv')
+
+# 从预测数据中选择特征
+features_predict = predict_data[[
+…]]
+
+# 预测概率
+y_prob = rf_classifier.predict_proba(features_predict)
+# 设置自定义阈值
+custom_threshold = 0.305
+y_pred_custom = (y_prob[:, 1] >= custom_threshold).astype(int)
+
+# 检查预测集的大小
+print(f"预测集大小: {len(predict_data)}")
+# 将预测结果追加到预测数据的最后一列
+predict_data['测试结果'] = y_pred_custom
+# 保存带有预测标签的预测数据到新的CSV文件
+predict_data.to_csv('merged_cleaned_with_predictions2.csv', index=False, encoding='ANSI')
+print("预测结果已追加到merged_cleaned.csv文件中，并保存为merged_cleaned_with_ predictions2.csv。")

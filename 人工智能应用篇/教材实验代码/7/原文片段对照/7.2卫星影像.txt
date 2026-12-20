@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+# 教材书内页码：255,256,257,258,259,260
+# 整理：缺教材场景多波段影像
+import numpy
+import matplotlib.pyplot as plt
+import rasterio
+import numpy as np
+
+
+ds = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B4.TIF')
+ds
+
+
+ds.transform
+
+
+ds.crs
+
+
+ds.indexes
+
+
+img = ds.read(1)
+img
+
+
+img.shape
+
+
+img.min(), img.max()
+
+
+img[1800,1500]
+
+
+plt.imshow(img)
+
+
+band1 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B1.TIF').read(1)
+band2 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B2.TIF').read(1)
+band3 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B3.TIF').read(1)
+band4 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B4.TIF').read(1)
+band5 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B5.TIF').read(1)
+band6 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B6.TIF').read(1)
+band7 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B7.TIF').read(1)
+band8 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B8.TIF').read(1)
+band9 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B9.TIF').read(1)
+band10 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B10.TIF').read(1)
+band11 = rasterio.open('LC08_L1TP_124040_20211219_20211223_01_T1_B11.TIF').read(1)
+
+
+img = {'b1': band1, 'b2': band2, 'b3': band3, 'b4': band4, 'b5': band5, 'b6': band6,'b7': band7, 'b8': band8, 'b9': band9, 'b10': band10, 'b11': band11}
+
+
+type(img), type(img['b1'])
+
+
+def display_rgb(img, b_r, b_g, b_b, alpha=1., figsize=(10, 10)):
+    rgb = np.stack([img[b_r], img[b_g], img[b_b]], axis=-1)
+    rgb = rgb / rgb.max() * alpha
+    plt.figure(figsize=figsize)
+plt.imshow(rgb)
+
+
+display_rgb(img, 'b4', 'b3', 'b2', alpha=2.)
+display_rgb(img, 'b7', 'b5', 'b3', alpha=2.)
+
+
+def normalized_difference(img, b1, b2,):
+    band1 = np.where((img[b1]==0) & (img[b2]==0), np.nan, img[b1])
+    band2 = np.where((img[b1]==0) & (img[b2]==0), np.nan, img[b2])
+    return (band1 - band2) / (band1 + band2)
+
+
+ndvi = normalized_difference(img, 'b5', 'b4')
+mndwi = normalized_difference(img, 'b3', 'b5')
+
+
+fig, ax = plt.subplots(1, 2, figsize=(10, 5))
+ax[0].imshow(ndvi, cmap='Greens')
+ax[1].imshow(mndwi, cmap='Blues')
+
+
+water_mask = mndwi > 0.0
+plt.figure(figsize=(7,7))
+plt.imshow(water_mask)

@@ -1,0 +1,6 @@
+﻿在本章目录打开终端，使用Python3.12创建独立环境并安装：
+python -m pip install -r requirements.txt
+
+7.2和7.4：在单独Python3.12环境安装requirements_图像.txt。
+7.3：在单独Python3.10环境安装requirements_轨道.txt。
+不要把三套依赖安装进同一环境。

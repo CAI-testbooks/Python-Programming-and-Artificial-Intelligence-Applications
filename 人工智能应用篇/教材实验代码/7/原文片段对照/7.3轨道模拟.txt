@@ -1,0 +1,94 @@
+# -*- coding: utf-8 -*-
+# 教材书内页码：261,262,263,264,265,266
+# 整理：需兼容Poliastro环境及在线星历
+from astropy.time import Time
+from matplotlib import pyplot as plt
+from poliastro.bodies import Earth,Mars,Jupiter,Saturn, Sun
+from poliastro.frames import Planes
+from poliastro.plotting import StaticOrbitPlotter
+from poliastro.twobody import Orbit
+
+
+epoch = Time("2024-09-18 13:46:59", scale="tdb")
+plotter = StaticOrbitPlotter(plane=Planes.EARTH_ECLIPTIC)
+plotter.plot_body_orbit(Earth, epoch, label="Earth")
+plotter.plot_body_orbit(Mars, epoch, label="Mars")
+plotter.plot_body_orbit(Jupiter, epoch, label="Jupiter")
+plotter.plot_body_orbit(Saturn, epoch, label="Saturn")
+plt.show()
+
+
+epoch = Time("2024-09-19 21:45:50", scale="tdb")
+plotter = StaticOrbitPlotter()
+
+
+earth_plots_t, earth_plots_p = plotter.plot_body_orbit(Earth, epoch, label=Earth)
+earth_plots_t[0].set_linestyle("-")   # 实线
+earth_plots_t[0].set_linewidth(0.5)
+earth_plots_p.set_marker("H")         # 六边形
+earth_plots_p.set_markersize(10)
+
+
+mars_plots_t, mars_plots_p = plotter.plot_body_orbit(Mars, epoch, label=Mars)
+mars_plots_t[0].set_dashes([0, 1, 0, 1, 1, 0])
+mars_plots_t[0].set_linewidth(2)
+mars_plots_p.set_marker("D")          # 菱形
+mars_plots_p.set_markersize(10)
+mars_plots_p.set_fillstyle("none")
+mars_plots_p.set_markeredgewidth(1)
+
+
+jupiter_plots_t, jupiter_plots_p = plotter.plot_body_orbit(Jupiter, epoch, label=Jupiter)
+jupiter_plots_t[0].set_linestyle("")  # 无线
+jupiter_plots_p.set_marker("*")       # 星形
+jupiter_plots_p.set_markersize(15)
+
+
+epoch = Time("2024-09-20 18:39:45", scale="tdb")
+fig, ax = plt.subplots()
+
+ax.grid(True)
+ax.set_title("Earth, Mars,Jupiter and Saturn")
+ax.set_facecolor("Gray")
+
+plotter = StaticOrbitPlotter(ax)
+plotter.plot_body_orbit(Earth, epoch, label=Earth)
+plotter.plot_body_orbit(Mars, epoch, label=Mars)
+plotter.plot_body_orbit(Jupiter, epoch, label=Jupiter)
+plotter.plot_body_orbit(Saturn, epoch, label=Saturn)
+plt.show()
+
+
+from astropy.time import Time
+from astropy import units as u
+from matplotlib import pyplot as plt
+from poliastro.bodies import Earth, Mars, Sun
+from poliastro.ephem import Ephem
+from poliastro.frames import Planes
+from poliastro.plotting import OrbitPlotter3D
+from poliastro.util import time_range
+from poliastro.plotting.misc import plot_solar_system
+
+
+EPOCH = Time("2018-02-18 12:00:00", scale="tdb")
+
+
+roadster = Ephem.from_horizons(
+    "SpaceX Roadster",
+    epochs=time_range(EPOCH, end=EPOCH + 364 * u.day),
+    attractor=Sun,
+    plane=Planes.EARTH_ECLIPTIC,
+    id_type="majorbody",
+)roadster
+
+
+frame = plot_solar_system(outer=False, epoch=EPOCH)
+frame.plot_ephem(roadster, EPOCH, label="SpaceX Roadster", color="black")
+plt.show()
+
+
+frame = OrbitPlotter3D(plane=Planes.EARTH_ECLIPTIC)
+frame.plot_body_orbit(Earth, EPOCH)
+frame.plot_body_orbit(Mars, EPOCH)
+frame.plot_ephem(roadster, EPOCH, label="SpaceX Roadster", color="black")
+frame.set_view(45 * u.deg, -120 * u.deg,3 * u.km)

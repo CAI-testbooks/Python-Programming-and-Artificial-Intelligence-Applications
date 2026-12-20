@@ -1,0 +1,27 @@
+[
+  {
+    "file": "第7章\\7.1飞行数据分析与故障诊断\\flight.bbl",
+    "bytes": 16082944,
+    "sha256": "0d50923a165010e975b1ab9db4c0505affb7de296fd034c85391e43a8ff5b5ce"
+  },
+  {
+    "file": "第7章\\7.1飞行数据分析与故障诊断\\blackbox_decoder.py",
+    "bytes": 41200,
+    "sha256": "b9899f10ba84e72dff74aeb0accbca3f09c2939828453b8d8ea729543bab7c11"
+  },
+  {
+    "file": "第7章\\7.4飞行器轨迹识别\\craft.mp4",
+    "bytes": 213050,
+    "sha256": "6bb61e33c12f48a19dcfb77293ac000626c18a18326957ead37101d31c91a143"
+  },
+  {
+    "file": "第7章\\7.5无人机目标类型识别\\radar_train_source.xlsx",
+    "bytes": 672521,
+    "sha256": "4da3432b2cb4d7f545c6d469ec65ad6a94dbeb7f3b9e15c3edd75a48c0e4bea9"
+  },
+  {
+    "file": "第7章\\7.5无人机目标类型识别\\radar_test_source.xlsx",
+    "bytes": 1262124,
+    "sha256": "c169efc54c679d9a981e3c01553bd2f0b751c18895643a9d4b9d06352511b5de"
+  }
+]
