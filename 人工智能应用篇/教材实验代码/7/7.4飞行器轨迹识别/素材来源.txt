@@ -1,0 +1,5 @@
+﻿公开替代视频：https://github.com/DroneDetectionThesis/Drone-detection-dataset/blob/master/Data/Video_V/V_AIRPLANE_001.mp4
+来源数据集：Real-Time Drone Detection and Tracking With Visible, Thermal and Acoustic Sensors，作者提供CC0许可，许可证同目录。
+下载后改名为craft.mp4，仅替代书中未提供的视频。真实解码327帧，沿用MOG2、灰度处理、面积阈值850和边界框180x90。
+BOOK_HEADLESS=1时后台保存tracking_result.mp4、trajectory.csv、trajectory.png；未设置时保留原显示窗口及按q退出。
+轨迹点包含背景减除器得到的候选运动目标，不代表经人工标注验证的识别精度；没有把测试运行当作精度复现。
