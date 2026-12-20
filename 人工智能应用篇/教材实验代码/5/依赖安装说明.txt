@@ -1,0 +1,4 @@
+﻿在本章目录打开终端，使用Python3.12创建独立环境并安装：
+python -m pip install -r requirements.txt
+python -m pip install --no-deps pyAudioKits==1.0.6
+中文模型压缩包在素材来源目录。讯飞真实在线合成按约定未验证；无需为提交配置凭据。

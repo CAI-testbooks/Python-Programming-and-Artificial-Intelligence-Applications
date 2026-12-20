@@ -1,0 +1,12 @@
+﻿第5章代码使用说明
+
+本文件夹可单独提交和使用，无需另一章文件夹。
+
+1. 按依赖安装说明.txt配置对应环境。进入示例所在文件夹后，用对应环境的Python运行.py；保留同目录的素材和支持模块。
+2. 第5章录音示例需要可用麦克风。03_录音保存.py会提示输入1再开始，录音保存为record_microphone.wav；异步录音保存为record_async.wav。麦克风识别默认只执行一次，并限制等待时间；静音或空文本会明确提示。
+3. record.wav、test.wav、output.wav为处理/播放用测试信号；本地识别目录的record.wav和chinese.flac来自离线引擎合成中文，不是教材原录音。
+4. 素材来源内包含中文识别模型压缩包。解压后，将zh_cn.cd_cont_5000目录、zh_cn.lm.bin、zh_cn.dic分别命名为acoustic-model、language-model.lm.bin、pronounciation-dictionary.dict，放在同一个无中文路径的模型目录中。在运行识别代码的终端设置：
+   $env:SPHINX_MODEL_DIR='你的模型目录完整路径'
+5. 第5章变调重采样示例须保留audio_compat.py；维纳/卡尔曼示例须保留kalman_compat.py。这些是局部兼容修复模块。
+6. 讯飞真实在线合成须在本机设置XFYUN_APPID、XFYUN_API_KEY、XFYUN_API_SECRET后运行03_讯飞在线合成.py。没有凭据可运行04_讯飞接口本地自检.py；本地自检不代表云端服务已调用成功。
+7. 各章运行日志中“最终_”开头的文件是最新完整复测记录；旧失败记录保留在首次失败及补测日志中供对照。运行汇总.txt明确区分完整运行、麦克风分支和讯飞本地自检。
