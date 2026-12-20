@@ -1,0 +1,27 @@
+下载模型文件
+
+1. 在浏览器中打开 Hugging Face 上的 bert-base-cased 模型文件列表。
+   https://huggingface.co/google-bert/bert-base-cased/tree/cd5ef92a9fb2f889e972770a36d4ed042daf221e
+
+2. 在 4.2.5MindNLP 文件夹中新建 bert-base-cased 文件夹。
+
+3. 单击下列文件右侧的下载按钮，将文件保存到该文件夹，保留原文件名。
+   请勿将网页另存为模型文件。
+
+   config.json            模型配置
+   tokenizer_config.json  分词器配置
+   tokenizer.json         分词器规则和词表
+   vocab.txt              词表
+   model.safetensors      预训练权重，约 436 MB
+
+4. 确认 bert-base-cased 与两个示例脚本位于同一目录，文件夹内没有多余的同名子目录。
+    4.2.5MindNLP/
+    ├── 3.分词器.py
+    ├── 4.预训练模型.py
+    └── bert-base-cased/
+        ├── config.json
+        ├── tokenizer_config.json
+        ├── tokenizer.json
+        ├── vocab.txt
+        └── model.safetensors
+

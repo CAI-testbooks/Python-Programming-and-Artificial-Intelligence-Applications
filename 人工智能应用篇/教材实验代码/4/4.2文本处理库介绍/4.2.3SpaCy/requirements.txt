@@ -1,0 +1,4 @@
+spacy-pkuseg==1.0.2
+zh-core-web-sm==3.8.0
+en-core-web-sm==3.8.0
+en-core-web-md==3.8.0
