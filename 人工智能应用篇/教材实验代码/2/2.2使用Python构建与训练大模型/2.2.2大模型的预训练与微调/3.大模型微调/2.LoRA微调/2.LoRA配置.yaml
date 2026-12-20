@@ -1,0 +1,7 @@
+train_dataset:
+  data_loader:
+    dataset_dir: "/{path}/alpaca-fastchat4096.mindrecord"  # 替换为数据集路径
+
+# 预训练模型权重配置
+load_checkpoint: "/{path}/llama2_7b.ckpt"  # 完整权重路径
+auto_trans_ckpt: False

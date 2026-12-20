@@ -1,0 +1,13 @@
+# 创建环境
+conda create -n llm_learn python=3.11.10
+
+# 激活环境
+conda activate llm_learn
+
+# 安装 ipykernel
+conda install ipykernel
+# 安装 nb_conda_kernels
+conda install nb_conda_kernels
+
+# 退出环境
+conda deactivate

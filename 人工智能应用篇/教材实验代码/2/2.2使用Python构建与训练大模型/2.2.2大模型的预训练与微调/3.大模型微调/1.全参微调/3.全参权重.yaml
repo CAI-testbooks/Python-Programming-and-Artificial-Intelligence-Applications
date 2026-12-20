@@ -1,0 +1,1 @@
+load_checkpoint: "/{path}/llama2_7b.ckpt"  # 替换为实际的预训练模型路径

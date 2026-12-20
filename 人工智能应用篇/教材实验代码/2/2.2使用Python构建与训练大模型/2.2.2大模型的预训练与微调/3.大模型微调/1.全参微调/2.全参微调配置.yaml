@@ -1,0 +1,26 @@
+# 优化器配置
+optimizer:
+  type: FP32StateAdamWeightDecay
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1.e-8
+  learning_rate: 1.e-5
+
+# 学习率调度
+lr_schedule:
+  type: CosineWithWarmUpLR
+  learning_rate: 1.e-5
+  lr_end: 0
+  warmup_ratio: 0.03
+  total_steps: -1  # -1表示根据数据集自动计算
+
+# 模型配置
+model:
+  model_config:
+    type: LlamaConfig
+    batch_size: 1
+    seq_length: 4096
+
+# 上下文配置
+context:
+  runtime_num_threads: 1

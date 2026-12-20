@@ -1,0 +1,6 @@
+train_dataset: &train_dataset
+  data_loader:
+    type: MindDataset
+    dataset_dir: "/{path}/alpaca-fastchat4096.mindrecord"  # 替换为实际路径
+    shuffle: True
+  input_columns: ["input_ids", "labels"]  # 指定输入列
