@@ -1,0 +1,41 @@
+﻿第3章　环境要求
+
+一、操作系统
+Windows 10/11（64 位）、Ubuntu 20.04 及以上、macOS 12 及以上均可。
+3.2、3.3 的图像与视频示例会弹出窗口，需要图形界面；无桌面环境时可把
+cv2.imshow 改为 cv2.imwrite、把 plt.show() 改为 plt.savefig()。
+
+二、Python 版本
+推荐 Python 3.10 或 3.11，支持 3.9 ～ 3.12。
+不建议 Python 3.13：MindSpore 暂无对应安装包。
+
+三、必需依赖（见 requirements.txt）
+    numpy>=1.24
+    opencv-python>=4.8
+    matplotlib>=3.7
+    scikit-image>=0.21
+    Pillow>=10.0
+本章代码在 numpy 2.4、opencv-python 5.0、matplotlib 3.11、scikit-image 0.26、Pillow 12 上验证通过。
+OpenCV 4.x 与 5.x 在示例用到的接口上没有差别。
+
+四、选修依赖
+1. MindSpore（3.2、3.3.1 MindSpore 版、3.3.2）：
+       python -m pip install mindspore
+   MindSpore 对 Windows 的支持有限、版本迭代快，建议在 Linux 或 WSL 中安装；
+   无法安装时可先阅读代码，3.3.1 另有 OpenCV 等价实现可直接运行。
+2. 预训练权重（教材未随书提供，需自行下载）：
+   - SSD / DeepLabV3：从 MindSpore 模型库获取，另存为 ssd_checkpoint.ckpt、
+     deeplab_checkpoint.ckpt；
+   - FFA-Net（去雾）：https://github.com/zhilin007/FFA-Net ，权重存为 ffa_net.ckpt；
+   - DID-MDN（去雨）：https://github.com/hezhangsprinter/DID-MDN ，权重存为 did-mdn.ckpt。
+   注意：3.2 的示例还缺少网络结构定义，即使有权重也无法直接推理，详见 问题.txt。
+
+五、硬件
+CPU 即可运行全部可直接运行的示例；视频示例处理 72 帧耗时不到 1 秒。
+用 MindSpore 做推理时，CPU 也可完成单张图像处理，但速度较慢。
+内存建议 8 GB 及以上；磁盘需约 100 MB（含素材与 MindSpore 缓存）。
+
+六、字体与编码
+matplotlib 中文标题需要中文字体（Windows 自带 SimHei）。若显示为方框，请修改
+plt.rcParams['font.sans-serif'] 为本机存在的字体。
+源文件统一使用 UTF-8 编码；用记事本另存时请勿改成 ANSI，否则中文注释会乱码。

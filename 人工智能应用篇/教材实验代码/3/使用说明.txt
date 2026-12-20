@@ -1,0 +1,51 @@
+﻿第3章　代码使用说明
+
+一、安装依赖
+在 PythonProject 文件夹打开终端，执行：
+    python -m pip install -r requirements.txt
+安装命令应在终端执行，不要写入 Python 代码文件。
+默认安装 OpenCV、NumPy、Matplotlib、scikit-image、Pillow，可运行 3.1、3.2 的绘图部分、
+3.3.1 的 OpenCV 版、3.3.3 和 3.4 的全部示例。
+3.2、3.3.1 的 MindSpore 版、3.3.2 还需要额外安装 MindSpore，见 环境要求.txt。
+
+二、运行示例
+按章节目录找到需要学习的 .py 文件，在编辑器中运行，或在终端执行：
+    python "示例文件的路径.py"
+每个文件开头都会自动切换到自身所在目录（os.chdir），因此素材路径不用改；
+但请保持本目录结构完整，不要把 .py 文件单独拷到别处运行。
+
+三、素材说明
+所有素材都在 PythonProject 目录内，均为自绘图像/动画，可自由替换为自己的照片或视频：
+    3.3图像复原实例/images/clean.jpg   清晰原图（作为参考图像）
+    3.3图像复原实例/images/noisy.jpg   加高斯噪声的图（3.3.1 去噪、3.3.3 指标）
+    3.3图像复原实例/images/hazy.jpg    加雾的图（3.3.2 去雾）
+    3.3图像复原实例/images/rainy.jpg   加雨的图（3.3.2 去雨）
+    3.2目标检测与实例分割/3.2.2SSD与DeepLabV3实现/images/scene_demo.jpg  检测示例图
+    3.4视频处理实例/videos/input_video.mp4   3 秒测试视频（320×240，24fps）
+素材文件名一律使用英文：Windows 下 OpenCV 读写含中文的路径会静默失败（返回 None 而不报错），
+这也是教材代码里路径都写成英文的原因之一。若要把示例放到中文目录，请保持“目录中文、
+文件名英文”，并像示例那样使用相对路径。
+
+四、各示例的运行条件
+1. 可直接运行：
+   3.1.3 常用图像处理库的导入；
+   3.2.2 第 2 个文件（绘制检测框与分割结果，用示例框代替模型输出）；
+   3.3.1 第 1、4 个文件（读取显示、OpenCV 等价实现）；
+   3.3.3 性能指标；3.4 视频处理（会生成 output_gray_video.avi）。
+2. 需要 MindSpore：3.2.1、3.2.2 第 1 个文件、3.3.1 第 2、3 个文件、3.3.2 两个示例。
+3. 需要预训练权重（教材未提供，需自行下载）：
+   3.2.2 需要 ssd_checkpoint.ckpt、deeplab_checkpoint.ckpt，且教材没有给出网络结构定义，
+          属“流程阅读”示例，不能直接运行；
+   3.3.2 需要 ffa_net.ckpt（去雾，https://github.com/zhilin007/FFA-Net）与
+          did-mdn.ckpt（去雨，https://github.com/hezhangsprinter/DID-MDN）。
+   下载后放在对应 .py 文件旁边，文件名保持一致。
+
+五、学习提示
+1. 示例已修正教材中影响运行的错误，具体位置见 问题.txt；文件头的“修正：”注释标出了改动点。
+2. 3.3.1 教材用 MindSpore 的高斯滤波与卷积实现去噪、锐化，本目录额外提供了
+   4.OpenCV等价实现.py，用 cv2.GaussianBlur 与 cv2.filter2D 完成同样的效果，
+   没有安装 MindSpore 时可以先跑这个文件理解流程。
+3. 3.4 生成的 output_gray_video.avi 保存在 3.4视频处理实例 目录下，用系统播放器打开即可；
+   若播放器不支持 XVID 编码，可改用 fourcc = cv2.VideoWriter_fourcc(*'mp4v') 并保存为 .mp4。
+4. 图像显示窗口按任意键关闭；批量运行时可以先注释掉 cv2.waitKey(0)。
+5. matplotlib 显示中文需要中文字体，示例已设置 SimHei；若显示为方框，改成自己系统里有的字体。
