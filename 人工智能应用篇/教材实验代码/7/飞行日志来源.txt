@@ -1,4 +1,0 @@
-﻿替代素材：https://github.com/SebGalina/betaflight-chirp-core，tests/data/8.bbl。
-本次使用其纯Python解码器（许可证同目录），替代缺失的blackbox_decode.exe。不是教材原始flight.bbl。
-该日志为新版本固件：未滤波陀螺来自gyroUnfilt，而不是含义不同的debug字段；输入教材计算前进行了明确字段适配。油门若记录为0—1000则加1000转换到教材1000—2000范围。
-只分析第一个有效日志会话，没有伪造飞行数据或把过滤后的陀螺复制为未过滤信号。使用原文延迟、插值与油门分段流程，结果不会与教材原图数值一致。
