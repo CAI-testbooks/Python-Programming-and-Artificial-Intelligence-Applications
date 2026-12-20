@@ -1,0 +1,52 @@
+﻿用户录音识别效果实测
+
+输入文件：录音.m4a
+输入SHA256：e6925b259a5c15167f4e9742d65e7a0380d931a9f865259a463c7a5a3705c551
+音频秒数：22.272
+WAV参数：_wave_params(nchannels=1, sampwidth=2, framerate=16000, nframes=356352, comptype='NONE', compname='not compressed')
+识别方法：教材SpeechRecognition.recognize_sphinx + cmusphinx-zh-cn-5.2，本地离线
+对照原文：最近我看了一本很有意思的书，里面讲了许多关于海洋的故事。原来，深海中生活着不少能够发光的动物，它们有的用光吸引猎物，有的用光传递信息。如果以后有机会，我想去海洋博物馆看看，了解更多海底世界的秘密。
+识别结果：最 轻薄 他们 一般 很 有 一三 数 里面 蟑螂 行动 关于 太阳 能 控制 原来 审判 中生 活 称 畅通 高发 功能 登陆 他们 有 得用 国企 领 物 有 得用 工程 的 新奇 如果 有好 有 体会 我 成 却 太阳 博物 馆 看看 了解 更多 拍 的 时间 里
+归一化原文字数：89
+归一化识别字数：84
+编辑距离：55
+字符错误率CER：0.6179775280898876
+对齐统计：{'替换': 50, '删除': 5, '插入': 0, '匹配': 34}
+运行错误：None
+总耗时秒：11.09
+评估说明：按约定朗读文本对照；忽略标点、空格与大小写，CER=(替换+删除+插入)/原文字数。未使用合成音频替代用户录音。
+
+格式转换退出码：0
+转换日志：
+[in#0 @ 0000021799de0480] Skipping unhandled metadata com.video.file.type of type 67
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '录音.m4a':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    creation_time   : 2026-11-28T14:26:21.000000Z
+    com.android.version: 17
+  Duration: 00:00:22.27, start: 0.000000, bitrate: 172 kb/s
+  Stream #0:0[0x1](eng): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 128 kb/s (default)
+    Metadata:
+      creation_time   : 2026-11-28T14:26:21.000000Z
+      handler_name    : SoundHandle
+Stream mapping:
+  Stream #0:0 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to 'C:\Users\雅琪\Documents\Codex\2026-10-21\zh\outputs\人工智能应用篇_第5章第7章\第5章\识别效果验证\用户录音实测\录音_16k单声道.wav':
+  Metadata:
+    major_brand     : mp42
+    minor_version   : 0
+    compatible_brands: isommp42
+    com.android.version: 17
+    ISFT            : Lavf63.1.102
+  Stream #0:0(eng): Audio: pcm_s16le ([1][0][0][0] / 0x0001), 16000 Hz, mono, s16, 256 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+      creation_time   : 2026-11-28T14:26:21.000000Z
+      handler_name    : SoundHandle
+[out#0/wav @ 0000021799dfe1c0] video:0KiB audio:696KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.010944%
+size=     696KiB time=00:00:22.27 bitrate= 256.0kbits/s speed=1.36e+03x elapsed=0:00:00.01    
+
+识别过程：直接使用完整WAV调用教材recognize_sphinx，无替换模型、无分段调参、无人工修改识别文本。
