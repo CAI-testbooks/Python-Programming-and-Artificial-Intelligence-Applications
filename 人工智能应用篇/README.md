@@ -33,14 +33,14 @@
 
 | 章节 | 主题 | 实验代码 |
 | :--- | :--- | :---: |
-| **第1章** | Python与机器学习 | [Link](./教材实验代码/1) |
-| **第2章** | Python与大模型技术 | [Link](./教材实验代码/2) |
-| **第3章** | Python与计算机视觉 | [Link](./教材实验代码/3) |
-| **第4章** | Python与自然语言处理 | [Link](./教材实验代码/4) |
-| **第5章** | Python与语音处理 | [Link](./教材实验代码/5) |
-| **第6章** | Python与点云处理 | [Link](./教材实验代码/6) |
-| **第7章** | 综合实例：航空航天领域的Python应用 | [Link](./教材实验代码/7) |
-| **第8章** | 综合实例：跨学科中的Python应用 | [Link](./教材实验代码/8) |
+| **第1章** | Python与机器学习 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/1%20Python%E4%B8%8E%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0) |
+| **第2章** | Python与大模型技术 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/2%20Python%E4%B8%8E%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8A%80%E6%9C%AF) |
+| **第3章** | Python与计算机视觉 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/3%20Python%E4%B8%8E%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89) |
+| **第4章** | Python与自然语言处理 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/4%20Python%E4%B8%8E%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86) |
+| **第5章** | Python与语音处理 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/5%20Python%E4%B8%8E%E8%AF%AD%E9%9F%B3%E5%A4%84%E7%90%86) |
+| **第6章** | Python与点云处理 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/6%20Python%E4%B8%8E%E7%82%B9%E4%BA%91%E5%A4%84%E7%90%86) |
+| **第7章** | 综合实例：航空航天领域的Python应用 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/7%20%E7%BB%BC%E5%90%88%E5%AE%9E%E4%BE%8B%EF%BC%9A%E8%88%AA%E7%A9%BA%E8%88%AA%E5%A4%A9%E9%A2%86%E5%9F%9F%E7%9A%84Python%E5%BA%94%E7%94%A8) |
+| **第8章** | 综合实例：跨学科中的Python应用 | [Link](%E6%95%99%E6%9D%90%E5%AE%9E%E9%AA%8C%E4%BB%A3%E7%A0%81/8%20%E7%BB%BC%E5%90%88%E5%AE%9E%E4%BE%8B%EF%BC%9A%E8%B7%A8%E5%AD%A6%E7%A7%91%E4%B8%AD%E7%9A%84Python%E5%BA%94%E7%94%A8) |
 
 > *注：后续实验内容将持续更新，敬请关注。*
 
@@ -50,7 +50,7 @@
 
 如果你需要回顾 **Python编程基础**，欢迎访问本教材的上册配套仓库。该仓库系统讲解从环境配置、语法精要、面向对象设计到数据库、GUI、网络爬虫及NumPy/Pandas/Matplotlib数据分析与可视化的完整知识链。
 
-👉 **[点击跳转：Python编程基础篇教学仓库](../Python编程基础篇/README.md)**
+👉 **[点击跳转：Python编程基础篇教学仓库](../Python%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80%E7%AF%87/README.md)**
 
 ---
 
